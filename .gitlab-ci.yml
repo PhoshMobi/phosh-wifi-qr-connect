@@ -1,0 +1,84 @@
+---
+include:
+  - project: 'World/Phosh/meta-phosh'
+    ref: '5dc236ce724a53282339ebb362639577b7ad3cdf'
+    file: '/ci/phosh-common-jobs.yml'
+  - project: 'Infrastructure/freedesktop-ci-templates'
+    ref: 'd03cddbcff35f26861429fc816c00323f48e99af'
+    file: '/templates/ci-fairy.yml'
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    # Don't trigger a branch pipeline if there is an open MR
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH
+
+default:
+  # Protect CI infra from rogue jobs
+  timeout: 15 minutes
+  # Allow jobs to be caneled on new commits
+  interruptible: true
+  # Retry on infra hickups automatically
+  retry:
+    max: 1
+    when:
+      - 'api_failure'
+      - 'runner_system_failure'
+      - 'scheduler_failure'
+      - 'stuck_or_timeout_failure'
+
+image: debian:testing
+
+.rustdeps: &rustdeps
+  before_script:
+    - apt-get update -y
+    - apt-get install -y build-essential rustfmt rust-clippy
+    - apt -y build-dep .
+
+stages:
+  - build
+  - test
+  - style-checks
+  - package
+
+lint:
+  stage: test
+  extends: .rustdeps
+  script:
+    - CARGO_HOME=build/cargo cargo fmt --all --check
+    - CARGO_HOME=build/cargo cargo clippy --target-dir build/target --workspace --no-deps -- -D warnings
+
+build:
+  stage: build
+  extends: .rustdeps
+  script:
+    - meson setup build -Dbuildtype=release
+    - meson compile -C build
+  artifacts:
+    paths:
+      - build/
+
+test:
+  stage: test
+  extends: .rustdeps
+  needs:
+    - build
+  script:
+    - cargo test
+
+check-meson:
+  stage: style-checks
+  extends:
+    - .phosh-check-meson
+
+check-consistency:
+  stage: test
+  extends: .phosh-check-consistency
+
+package:deb-debian-forky:
+  before_script: []
+  stage: package
+  extends: .phosh-build-debian-package

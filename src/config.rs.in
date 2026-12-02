@@ -1,0 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Phosh.mobi e.V.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+pub const GETTEXT_PACKAGE: &str = @GETTEXT_PACKAGE@;
+pub const LOCALE_DIR: &str = @LOCALE_DIR@;
+pub const APP_ID: &str = @APP_ID@;

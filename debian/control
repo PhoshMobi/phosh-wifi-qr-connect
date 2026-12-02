@@ -1,0 +1,28 @@
+Source: phosh-wifi-qr-connect
+Section: gnome
+Priority: optional
+Maintainer: Guido Günther <agx@sigxcpu.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo | rustup,
+ desktop-file-utils,
+ gtk-update-icon-cache,
+ libadwaita-1-dev,
+ meson,
+ pkgconf,
+ rustc (>= 1.86) | rustup,
+Rules-Requires-Root: no
+Standards-Version: 4.7.4
+
+Package: phosh-wifi-qr-connect
+Architecture: any
+Depends:
+ dbus-user-session | dbus-x11,
+ network-manager,
+ ${misc:Depends},
+ ${shlibs:Depends},
+Multi-Arch: foreign
+Description: Create Wi-Fi connections from QR code text
+ QR codes are often used to specify Wi-Fi connections. 
+ This tools converts the extracted wifi: text into a
+ network manager connection.

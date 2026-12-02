@@ -1,0 +1,6 @@
+mobi.phosh.WifiQrConnect.desktop.in.in
+resources/wqr-window.ui
+src/main.rs
+src/util.rs
+src/wifi.rs
+src/window.rs

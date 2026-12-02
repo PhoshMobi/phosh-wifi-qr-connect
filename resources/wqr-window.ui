@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="WqrWindow" parent="AdwApplicationWindow">
+    <property name="content">
+      <object class="AdwToolbarView">
+	<child type="top">
+          <object class="AdwHeaderBar"/>
+	</child>
+	<child type="bottom">
+          <object class="GtkActionBar">
+	    <child type="start">
+	      <object class="GtkButton">
+		<property name="label" translatable="yes">Cancel</property>
+		<property name="action-name">app.quit</property>
+	      </object>
+	    </child>
+	    <child type="end">
+	      <object class="GtkButton" id="connect_btn">
+		<property name="label" translatable="yes">Connect</property>
+		<signal name="clicked" handler="on_connect_clicked" swapped="true"/>
+		<style>
+		  <class name="suggested-action"/>
+		</style>
+	      </object>
+	    </child>
+	  </object>
+	</child>
+	<property name="content">
+	  <object class="AdwToastOverlay" id="toast_overlay">
+	    <property name="child">
+	      <object class="AdwPreferencesPage">
+		<child>
+		  <object class="AdwPreferencesGroup">
+		    <property name="title" translatable="yes">Connect to Wi-Fi</property>
+		    <child>
+		      <object class="AdwEntryRow" id="network_row">
+			<property name="title" translatable="yes">Wi-Fi Network</property>
+			<property name="text" bind-source="WqrWindow" bind-property="network-name" bind-flags="sync-create|bidirectional"/>
+			<style>
+			  <class name="property"/>
+			</style>
+		      </object>
+		    </child>
+		    <child>
+		      <object class="AdwActionRow" id="security_row">
+			<property name="title" translatable="yes">Security</property>
+			<property name="subtitle" bind-source="WqrWindow" bind-property="security" bind-flags="sync-create"/>
+			<style>
+			  <class name="property"/>
+			</style>
+		      </object>
+		    </child>
+		    <child>
+		      <object class="AdwPasswordEntryRow" id="password_row">
+			<property name="title" translatable="yes">Password</property>
+			<property name="text" bind-source="WqrWindow" bind-property="password" bind-flags="sync-create|bidirectional"/>
+			<binding name="sensitive">
+			  <closure type="gboolean" function="password_to_sensitivity">
+			    <lookup name="password">WqrWindow</lookup>
+			  </closure>
+			</binding>
+			<style>
+			  <class name="property"/>
+			</style>
+		      </object>
+		    </child>
+		  </object>
+		</child>
+	      </object>
+	    </property>
+	  </object>
+	</property>
+      </object>
+    </property>
+  </template>
+</interface>

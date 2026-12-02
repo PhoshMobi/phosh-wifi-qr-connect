@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Phosh Wi-Fi QR Connect
+Exec=phosh-wifi-qr-connect %u
+Terminal=false
+NoDisplay=true
+Categories=Network;Utility;
+MimeType=x-scheme-handler/wifi;
